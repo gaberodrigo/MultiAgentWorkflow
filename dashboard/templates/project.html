@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Project #{{ project_id }}{% endblock %}
+{% block content %}
+<h2>Project #{{ project_id }}
+  <span class="status status-{{ p['status'] }}" id="proj-status">{{ p['status'] }}</span>
+</h2>
+
+<section class="panel">
+  <h3>Brief</h3>
+  <p>{{ brief or p['request'] }}</p>
+  {% if departments %}<p class="dim">Departments: {% for d in departments %}<code>{{ d }}</code> {% endfor %}</p>{% endif %}
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <h3>Task Tree <span class="dim">(live)</span></h3>
+    <div id="tasks">
+      {% for n in nodes %}
+      <div class="task" style="margin-left: {{ n.depth * 20 }}px">
+        <span class="status status-{{ n.status }}">{{ n.status }}</span>
+        <strong>{{ n.agent }}</strong>
+        <span class="dim">{{ n.type }} · {{ n.department or '-' }} · ×{{ n.attempts }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Live Logs</h3>
+    <div id="logs" class="logs"></div>
+  </section>
+</div>
+
+{% if p['final_result'] %}
+<section class="panel">
+  <h3>Final Result</h3>
+  <pre class="final">{{ p['final_result'] }}</pre>
+</section>
+{% endif %}
+
+{% if failures %}
+<section class="panel">
+  <h3>Failures</h3>
+  <table>
+    <thead><tr><th>Agent</th><th>Category</th><th>Attempt</th><th>Detail</th></tr></thead>
+    <tbody>
+    {% for f in failures %}
+      <tr><td>{{ f['agent_id'] }}</td><td><code>{{ f['category'] }}</code></td><td>{{ f['attempt'] }}</td><td class="dim">{{ f['detail'][:90] }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{% if diagnoses %}
+<section class="panel">
+  <h3>Diagnoses <span class="dim">(Mediator / Monitor / Innovator)</span></h3>
+  {% for dg in diagnoses %}
+  <div class="diag">
+    <code>{{ dg['category'] }}</code>
+    <div><strong>Findings:</strong> {{ dg['findings'] }}</div>
+    <div><strong>Recommendation:</strong> {{ dg['recommendation'] }}</div>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>window.PROJECT_ID = {{ project_id }};</script>
+<script src="/static/app.js"></script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="cards">
+  <div class="card"><span class="big">{{ agent_count }}</span> agents</div>
+  <div class="card"><span class="big">{{ dept_count }}</span> departments</div>
+  <div class="card"><span class="big">{{ projects|length }}</span> recent projects</div>
+</div>
+
+<h2>Projects</h2>
+{% if projects %}
+<table>
+  <thead><tr><th>ID</th><th>Status</th><th>Request</th><th>Created</th></tr></thead>
+  <tbody>
+  {% for p in projects %}
+    <tr>
+      <td><a href="/project/{{ p['id'] }}">#{{ p['id'] }}</a></td>
+      <td><span class="status status-{{ p['status'] }}">{{ p['status'] }}</span></td>
+      <td>{{ p['request'][:90] }}</td>
+      <td class="dim">{{ p['created_at'] }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="dim">No projects yet. Run <code>mas run "your request"</code>.</p>
+{% endif %}
+{% endblock %}

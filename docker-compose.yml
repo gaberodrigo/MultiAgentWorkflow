@@ -1,0 +1,30 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    # After `docker compose up`, pull the models once:
+    #   docker compose exec ollama ollama pull llama3.1:8b
+    #   docker compose exec ollama ollama pull nomic-embed-text
+
+  app:
+    build: .
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      MAS_DB: /app/data/mas.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./config:/app/config
+    # Initialize once, then the dashboard runs as the default command:
+    #   docker compose exec app mas init
+    #   docker compose exec app mas run "Compare SQLite vs Postgres for a small app"
+
+volumes:
+  ollama-models:

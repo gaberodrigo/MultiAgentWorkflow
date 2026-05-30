@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Org Chart{% endblock %}
+{% block content %}
+<h2>Org Chart</h2>
+
+<div class="org-top">
+  {% for a in specials %}
+  <div class="node special">
+    <strong>{{ a.name }}</strong>
+    <span class="dim">{{ a.role.value }} · {{ a.model.provider }}:{{ a.model.name }}</span>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="depts">
+  {% for d in departments %}
+  <div class="dept">
+    <h3>{{ d.name }}</h3>
+    {% if d.manager %}
+    <div class="node manager">
+      <strong>{{ d.manager.name }}</strong><span class="dim">manager</span>
+    </div>
+    {% endif %}
+    <div class="members">
+      {% for m in d.members %}
+      <div class="node">
+        <strong>{{ m.name }}</strong>
+        <span class="dim">{{ m.role.value }}</span>
+        <span class="tools">{% for t in m.tools %}<code>{{ t }}</code>{% endfor %}</span>
+      </div>
+      {% endfor %}
+      {% for r in d.reviewers %}
+      <div class="node reviewer">
+        <strong>{{ r.name }}</strong><span class="dim">reviewer</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

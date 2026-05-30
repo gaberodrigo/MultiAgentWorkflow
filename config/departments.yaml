@@ -1,0 +1,16 @@
+# The org chart, as data. Adding an agent = drop a YAML in agents/ and list it here.
+departments:
+  research:
+    manager: research_manager
+    members: [research_worker_1, research_worker_2, research_worker_3, librarian]
+    reviewers: [fact_checker]
+
+  development:
+    manager: dev_lead
+    members: [frontend_worker, backend_worker, debugging_worker, system_monitor, innovator]
+    reviewers: [security_reviewer, code_quality_reviewer, prompt_safety_reviewer]
+
+  security_qa:
+    manager: security_reviewer
+    members: [security_reviewer, code_quality_reviewer, prompt_safety_reviewer]
+    reviewers: []

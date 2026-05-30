@@ -1,0 +1,29 @@
+# Global settings + defaults inherited by every agent (agent config overrides these).
+ollama_host: http://localhost:11434
+db_path: data/mas.db
+artifacts_dir: artifacts
+log_level: info
+
+# Optional cloud fallback (leave blank to stay fully local). Read from env if set:
+# OPENAI_BASE_URL / OPENAI_API_KEY.
+openai_base_url: ""
+openai_api_key: ""
+
+# Deep-merged UNDER each agent file; anything an agent specifies wins.
+defaults:
+  model:
+    provider: ollama
+    name: llama3.1:8b
+    temperature: 0.3
+  retry:
+    max_attempts: 3
+    backoff_seconds: 2
+  escalation:
+    after_attempts: 3
+    to: mediator_hr
+  memory_scope: task
+
+# Orchestration guardrails (read by the orchestrator).
+limits:
+  max_review_loops: 2        # how many revise round-trips per deliverable
+  recursion_depth: 3         # safety cap on delegation depth
